@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos - CG & SOR</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Métodos Numéricos - CG & SOR</h1>
+            <p>Resolución de sistemas lineales con Gradiente Conjugado y Sobrerrelajación Sucesiva</p>
+            <p>Estudiantes:</p>
+            <p><l>- Pilco Pinto Lizbeth</l>- CG</p>
+            <p><l>- Quispe Carrillo Adriana Maribel</l>- SOR</p>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="tab active" onclick="showSection('invernadero')">Control de Climatización</div>
+            <div class="tab" onclick="showSection('viviendas')">Precio de Viviendas</div>
+            <div class="tab" onclick="showSection('comparativa')">Comparativa de Métodos</div>
+        </div>
+
+        <!-- SECCIÓN INVERNADERO -->
+        <div id="invernadero" class="content-section active">
+            <h2>Control de Climatización en Invernadero</h2>
+            
+            <div class="problem-info">
+                <h3>Contexto del Problema</h3>
+                <p>Un ingeniero agrícola está analizando la temperatura del aire en 5 puntos de control críticos ubicados en el centro de un invernadero de alta tecnología. El sistema sigue la ecuación de Laplace para distribución de temperatura.</p>
+            </div>
+            
+            <div class="input-section">
+                <div class="matrix-input">
+                    <h3>Matriz A (Sistema Laplaciano)</h3>
+                    <div class="matrix-grid" id="temp-matrix">
+                        <!-- Fila 1 -->
+                        <input type="number" value="4">
+                        <input type="number" value="-1">
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <input type="number" value="-1">
+                        <!-- Fila 2 -->
+                        <input type="number" value="-1">
+                        <input type="number" value="4">
+                        <input type="number" value="-1">
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <!-- Fila 3 -->
+                        <input type="number" value="0">
+                        <input type="number" value="-1">
+                        <input type="number" value="4">
+                        <input type="number" value="-1">
+                        <input type="number" value="0">
+                        <!-- Fila 4 -->
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <input type="number" value="-1">
+                        <input type="number" value="4">
+                        <input type="number" value="-1">
+                        <!-- Fila 5 -->
+                        <input type="number" value="-1">
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <input type="number" value="-1">
+                        <input type="number" value="4">
+                    </div>
+                </div>
+                
+                <div class="vector-input">
+                    <h3>Vector b (Fuentes de Calor)</h3>
+                    <div class="vector-grid" id="temp-vector">
+                        <input type="number" value="5">
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <input type="number" value="0">
+                        <input type="number" value="5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-controls">
+                <button class="method-btn" onclick="solveGreenhouse('cg')">Resolver con Gradiente Conjugado (CG)</button>
+                <button class="method-btn" onclick="solveGreenhouse('sor')">Resolver con SOR</button>
+            </div>
+
+            <div class="sor-params" id="temp-sor-params" style="display: none;">
+                <div class="param-group">
+                    <label for="temp-omega">Parámetro ω (Omega):</label>
+                    <input type="number" id="temp-omega" value="1.2" step="0.1" min="0.1" max="2.0">
+                </div>
+                <div class="param-group">
+                    <label for="temp-tolerance">Tolerancia:</label>
+                    <input type="number" id="temp-tolerance" value="0.000001" step="0.000001">
+                </div>
+            </div>
+
+            <div class="results" id="temp-results">
+                <h3>Resultados - Distribución de Temperatura</h3>
+                <div id="temp-solution"></div>
+                <div id="temp-iterations"></div>
+                <div class="interpretation" id="temp-interpretation"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN VIVIENDAS -->
+        <div id="viviendas" class="content-section">
+            <h2>Predicción de Precios de Viviendas</h2>
+            
+            <div class="problem-info">
+                <h3>Contexto del Problema</h3>
+                <p>Como analista de datos en una empresa inmobiliaria, desarrolla un modelo que predice el precio de venta basado en metros cuadrados, número de habitaciones y antigüedad de la propiedad. Se usa regularización Ridge para evitar sobreajuste.</p>
+            </div>
+            
+            <div class="input-section">
+                <div class="matrix-input">
+                    <h3>Matriz M (AᵀA + λI)</h3>
+                    <div class="matrix-grid-4x4" id="house-matrix">
+                        <!-- Fila 1 -->
+                        <input type="number" value="5">
+                        <input type="number" value="1">
+                        <input type="number" value="2">
+                        <input type="number" value="0">
+                        <!-- Fila 2 -->
+                        <input type="number" value="1">
+                        <input type="number" value="5">
+                        <input type="number" value="0">
+                        <input type="number" value="1">
+                        <!-- Fila 3 -->
+                        <input type="number" value="2">
+                        <input type="number" value="0">
+                        <input type="number" value="6">
+                        <input type="number" value="1">
+                        <!-- Fila 4 -->
+                        <input type="number" value="0">
+                        <input type="number" value="1">
+                        <input type="number" value="1">
+                        <input type="number" value="5">
+                    </div>
+                </div>
+                
+                <div class="vector-input">
+                    <h3>Vector bₘₗ (Aᵀy)</h3>
+                    <div class="vector-grid" id="house-vector">
+                        <input type="number" value="1">
+                        <input type="number" value="2">
+                        <input type="number" value="3">
+                        <input type="number" value="4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-controls">
+                <button class="method-btn" onclick="solveHousing('cg')">Resolver con Gradiente Conjugado (CG)</button>
+                <button class="method-btn" onclick="solveHousing('sor')">Resolver con SOR</button>
+            </div>
+
+            <div class="sor-params" id="house-sor-params" style="display: none;">
+                <div class="param-group">
+                    <label for="house-omega">Parámetro ω (Omega):</label>
+                    <input type="number" id="house-omega" value="1.2" step="0.1" min="0.1" max="2.0">
+                </div>
+                <div class="param-group">
+                    <label for="house-tolerance">Tolerancia:</label>
+                    <input type="number" id="house-tolerance" value="0.000001" step="0.000001">
+                </div>
+            </div>
+
+            <div class="results" id="house-results">
+                <h3>Resultados - Modelo de Precios</h3>
+                <div id="house-solution"></div>
+                <div id="house-iterations"></div>
+                <div class="interpretation" id="house-interpretation"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN COMPARATIVA -->
+        <div id="comparativa" class="content-section">
+            <h2>Comparativa de Métodos CG vs SOR</h2>
+            
+            <div class="problem-info">
+                <h3>Análisis Comparativo</h3>
+                <p>Comparación del rendimiento entre el método del Gradiente Conjugado y la Sobrerrelajación Sucesiva para ambos problemas.</p>
+            </div>
+
+            <div class="method-controls">
+                <button class="method-btn" onclick="runComparison()">Ejecutar Comparativa Completa</button>
+            </div>
+
+            <div class="results">
+                <h3>Resultados Comparativos</h3>
+                <div id="comparison-results"></div>
+                
+                <div class="interpretation">
+                    <h4>Análisis Comparativo de Métodos</h4>
+                    
+                    <table class="solution-table">
+                        <tr>
+                            <th>Característica</th>
+                            <th>Gradiente Conjugado (CG)</th>
+                            <th>Sobrerrelajación Sucesiva (SOR)</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Tipo de Matriz</strong></td>
+                            <td>Simétrica definida positiva</td>
+                            <td>Cualquier matriz invertible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Convergencia</strong></td>
+                            <td>Garantizada en n iteraciones</td>
+                            <td>Depende del parámetro ω</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parámetros</strong></td>
+                            <td>No requiere parámetros</td>
+                            <td>Requiere ajuste de ω óptimo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velocidad</strong></td>
+                            <td>Muy rápida para matrices SDP</td>
+                            <td>Rápida con ω adecuado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aplicaciones</strong></td>
+                            <td>Problemas físicos, optimización</td>
+                            <td>Sistemas generales, matrices dispersas</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/conjugateGradient.js"></script>
+    <script src="js/sor.js"></script>
+    <script src="js/greenhouseSolver.js"></script>
+    <script src="js/housingSolver.js"></script>
+</body>
+</html>

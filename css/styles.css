@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2E8B57 0%, #20B2AA 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.nav-tabs {
+    display: flex;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.tab {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, #3CB371 0%, #2E8B57 100%);
+    box-shadow: 0 4px 15px rgba(46, 139, 87, 0.4);
+    transform: translateY(-2px);
+}
+
+.tab:hover {
+    background: rgba(60, 179, 113, 0.3);
+    transform: translateY(-1px);
+}
+
+.content-section {
+    display: none;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    border: 1px solid #e8f5e8;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.problem-info {
+    background: linear-gradient(135deg, #f0fff0 0%, #e8f5e8 100%);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 6px solid #3CB371;
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.1);
+}
+
+.problem-info h3 {
+    color: #2E8B57;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.problem-info p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.matrix-input, .vector-input {
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f8f0 100%);
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #e0f0e0;
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.1);
+}
+
+.matrix-input h3, .vector-input h3 {
+    margin-bottom: 18px;
+    color: #2E8B57;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.matrix-grid-4x4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.vector-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #d0e8d0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+    font-weight: 500;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3CB371;
+    box-shadow: 0 0 0 3px rgba(60, 179, 113, 0.2);
+    transform: scale(1.02);
+}
+
+input:hover {
+    border-color: #2E8B57;
+}
+
+.method-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.method-btn {
+    flex: 1;
+    padding: 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3CB371 0%, #2E8B57 100%);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+}
+
+.method-btn:hover {
+    background: linear-gradient(135deg, #32CD32 0%, #3CB371 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.4);
+}
+
+.method-btn:active {
+    transform: translateY(-1px);
+}
+
+.results {
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f8f0 100%);
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    border: 2px solid #e0f0e0;
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.1);
+}
+
+.results h3 {
+    margin-bottom: 20px;
+    color: #2E8B57;
+    font-size: 1.4em;
+    text-align: center;
+    border-bottom: 2px solid #3CB371;
+    padding-bottom: 10px;
+}
+
+.iteration-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.iteration-table th,
+.iteration-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #d0e8d0;
+}
+
+.iteration-table th {
+    background: linear-gradient(135deg, #3CB371 0%, #2E8B57 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.iteration-table tr:nth-child(even) {
+    background: #f8fff8;
+}
+
+.iteration-table tr:hover {
+    background: #e8f5e8;
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+.interpretation {
+    background: linear-gradient(135deg, #e8f5e8 0%, #d0f0d0 100%);
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    border-left: 6px solid #3CB371;
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.1);
+}
+
+.interpretation h4 {
+    color: #2E8B57;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    border-bottom: 2px solid #3CB371;
+    padding-bottom: 8px;
+}
+
+.interpretation p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.interpretation ul {
+    color: #555;
+    line-height: 1.7;
+    margin-left: 20px;
+}
+
+.interpretation li {
+    margin-bottom: 8px;
+}
+
+.solution-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.solution-table th,
+.solution-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #d0e8d0;
+}
+
+.solution-table th {
+    background: linear-gradient(135deg, #3CB371 0%, #2E8B57 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.solution-table tr:nth-child(even) {
+    background: #f8fff8;
+}
+
+.solution-table tr:hover {
+    background: #e8f5e8;
+}
+
+.sor-params {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f0fff0 0%, #e8f5e8 100%);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #e0f0e0;
+}
+
+.param-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.param-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2E8B57;
+    font-size: 1em;
+}
+
+.param-group input {
+    background: white;
+    border: 2px solid #d0e8d0;
+}
+
+.param-group input:focus {
+    border-color: #3CB371;
+    box-shadow: 0 0 0 3px rgba(60, 179, 113, 0.2);
+}
+
+/* Efectos de hover adicionales */
+.matrix-input:hover, .vector-input:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+.results:hover {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .input-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .matrix-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .matrix-grid-4x4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .method-controls {
+        flex-direction: column;
+    }
+    
+    .nav-tabs {
+        flex-direction: column;
+    }
+    
+    .sor-params {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #3CB371 0%, #2E8B57 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #32CD32 0%, #3CB371 100%);
+}
